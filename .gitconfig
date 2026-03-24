@@ -1,0 +1,33 @@
+[init]
+	defaultBranch = main
+[user]
+	name = Julien Hervé
+	email = julien.jev.herve@gmail.com
+[core]
+	editor = nvim
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true    # use n and N to move between diff sections
+
+[merge]
+	conflictstyle = zdiff3
+[protocol "file"]
+	allow = always
+[status]
+	subModuleSummary = true
+[diff]
+	submodule = log
+[alias]
+	co = checkout
+	rb = rebase --ff
+	f = fetch --all
+	ls = ls-files -- ':!:*.png' ':!:*.tff' ':!:*.rst' ':!:doc/*' ':!:*.pem'
+	rh = reset --hard
+	rbi = rebase --interactive
+	rbc = rebase --continue
+	rba = rebase --abort
+	root = rev-parse --show-toplevel
