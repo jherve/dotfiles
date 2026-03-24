@@ -1,0 +1,29 @@
+#!/bin/bash
+
+set -eu -o pipefail
+
+DEVICE="Capture,0"
+
+command=${1}
+
+case "${command}" in
+  "get")
+    if amixer get ${DEVICE} | tail -1 | grep off > /dev/null; then
+      echo "mute"
+    else
+      amixer get ${DEVICE} | tail -1 | sed -e 's#.* \[\([0-9]*%\)\].*#\1#'
+    fi
+    ;;
+
+  "up")
+    amixer -q sset ${DEVICE} 5%+
+    ;;
+
+  "down")
+    amixer -q sset ${DEVICE} 5%-
+    ;;
+
+  "mute")
+    amixer -q sset ${DEVICE} mute toggle
+    ;;
+esac

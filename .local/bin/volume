@@ -1,0 +1,29 @@
+#!/bin/bash
+
+set -eu -o pipefail
+
+DEVICE=0
+
+command=${1}
+
+case "${command}" in
+  "get")
+    if pactl get-sink-mute 0 | grep yes > /dev/null; then
+      echo "mute"
+    else
+      pactl get-sink-volume ${DEVICE} | head -1 | sed -e 's#.* \([0-9]*%\) \/ .*#\1#'
+    fi  
+    ;;
+
+  "up")
+    pactl set-sink-volume ${DEVICE} +10%
+    ;;
+
+  "down")
+    pactl set-sink-volume ${DEVICE} -10%
+    ;;
+
+  "mute")
+    pactl set-sink-mute ${DEVICE} toggle
+    ;;
+esac

@@ -1,0 +1,21 @@
+#!/bin/bash
+
+set -eu -o pipefail
+
+EXPONENT=3
+
+command=${1}
+
+case "${command}" in
+  "get")
+    light -G
+    ;;
+
+  "up")
+    brightnessctl --exponent=${EXPONENT} s 10%+
+    ;;
+
+  "down")
+    brightnessctl --exponent=${EXPONENT} s 10%-
+    ;;
+esac
