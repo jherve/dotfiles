@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu -o pipefail
+
+CONFIG_PATH=~/.config/alacritty/alacritty.toml
+THEMES_PATH=~/.config/alacritty/themes/themes/
+
+theme=$1
+
+case ${theme} in
+  "dark")
+     theme="solarized_dark"
+     ;;
+  "light")
+     theme="solarized_light"
+     ;;
+  "contrast")
+     theme="github_light_high_contrast"
+     ;;
+esac
+
+stat $THEMES_PATH/${theme}.toml > /dev/null \
+  && sed -i "s#themes/themes/.*\.toml#themes/themes/${theme}.toml#" ${CONFIG_PATH}
