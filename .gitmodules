@@ -2,3 +2,7 @@
 	path = .config/alacritty/themes
 	url = https://github.com/alacritty/alacritty-theme
 	branch = master
+[submodule ".config/emacs"]
+	path = .config/emacs
+	url = gogs@code.herve.info:theenglishway/emacs_config.git
+	branch = main
