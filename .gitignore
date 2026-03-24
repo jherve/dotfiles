@@ -1,0 +1,23 @@
+# Itself
+.dotfiles/
+
+# User folders
+Documents/
+Downloads/
+Pictures/
+Music/
+Videos/
+Sync/
+tmp/
+
+.histfile
+.bash_history
+.sqlite_history
+.python_history
+
+# System folders
+.cache/
+.mozilla/
+.thunderbird/
+
+go/
