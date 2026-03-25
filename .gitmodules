@@ -6,3 +6,7 @@
 	path = .config/emacs
 	url = gogs@code.herve.info:theenglishway/emacs_config.git
 	branch = main
+[submodule ".config/nvim"]
+	path = .config/nvim
+	url = gogs@code.herve.info:theenglishway/nvim_config.git
+	branch = shineon_scratch
